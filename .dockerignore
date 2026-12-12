@@ -1,0 +1,9 @@
+target
+**/node_modules
+**/dist
+vendor
+.git
+.DS_Store
+apps/desktop/src-tauri/icons
+apps/desktop/src-tauri/gen
+deploy/.env

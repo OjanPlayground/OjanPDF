@@ -1,0 +1,33 @@
+{
+  "name": "ojanpdf-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "desktop:dev": "cd ../desktop && tauri dev",
+    "desktop:build": "cd ../desktop && tauri build"
+  },
+  "dependencies": {
+    "@tanstack/vue-virtual": "^3.13.60",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@vueuse/core": "^14.4.0",
+    "konva": "^10.14.0",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-konva": "^4.0.1",
+    "vuedraggable": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vue-tsc": "^3.4.1"
+  }
+}

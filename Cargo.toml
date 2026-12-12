@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/core-engine", "apps/server", "apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"

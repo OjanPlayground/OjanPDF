@@ -1,0 +1,33 @@
+(auth-off) {
+}
+
+(auth-on) {
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+}
+
+# Automatic HTTPS (Let's Encrypt) for $DOMAIN; the DNS A/AAAA record must point at this VPS.
+{$DOMAIN} {
+	encode zstd gzip
+
+	request_body {
+		max_size {$MAX_UPLOAD_MB}MB
+	}
+
+	# Optional login for the whole site: AUTH=on plus BASIC_AUTH_USER / BASIC_AUTH_HASH in .env
+	# (hash: docker compose run --rm caddy caddy hash-password).
+	import auth-{$AUTH:off}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	reverse_proxy ojanpdf:8080 {
+		# Job progress is Server-Sent Events: pass each event through immediately.
+		flush_interval -1
+	}
+}

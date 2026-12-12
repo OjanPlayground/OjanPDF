@@ -1,0 +1,24 @@
+[package]
+name = "core-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+pdfium-render = { version = "0.8", features = ["sync"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+lopdf = "0.48"
+tokio = { version = "1.54.2", features = ["rt", "sync", "process", "time", "macros", "fs", "io-util"] }
+tokio-util = "0.7.20"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+base64 = "0.23.1"
+getrandom = "0.3"
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-core-foundation = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-vision = "0.3.2"

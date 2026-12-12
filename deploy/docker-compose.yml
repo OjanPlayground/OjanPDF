@@ -1,0 +1,40 @@
+# Usage (on the VPS, in this folder):  cp .env.example .env  →  edit DOMAIN  →  docker compose up -d --build
+services:
+  ojanpdf:
+    build:
+      context: ..
+    restart: unless-stopped
+    environment:
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
+      FILE_TTL_MINUTES: ${FILE_TTL_MINUTES:-30}
+      WORKERS: ${WORKERS:-2}
+    volumes:
+      - ojanpdf_data:/data
+    # Only Caddy talks to it; not published on the host.
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - ojanpdf
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
+      AUTH: ${AUTH:-off}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  ojanpdf_data:
+  caddy_data:
+  caddy_config:
